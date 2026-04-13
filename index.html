@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samo Toys</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="showPage('catalog')">🧸 Katalog</button>
+      <button class="nav-btn" onclick="showPage('cart')">🛒 Savat <span id="cart-badge" class="badge hidden">0</span></button>
+    </nav>
+
+    <!-- CATALOG PAGE -->
+    <div id="page-catalog" class="page">
+      <div class="page-header">
+        <h1>🧸 Samo Toys</h1>
+        <div class="categories" id="categories"></div>
+      </div>
+      <div id="products-grid" class="products-grid"></div>
+    </div>
+
+    <!-- CART PAGE -->
+    <div id="page-cart" class="page hidden">
+      <div class="page-header">
+        <h1>🛒 Savat</h1>
+      </div>
+
+      <div id="cart-empty" class="empty-state">
+        <p>Savat bo'sh</p>
+        <button onclick="showPage('catalog')">Katalogga qaytish</button>
+      </div>
+
+      <div id="cart-content" class="hidden">
+        <div id="cart-items"></div>
+
+        <!-- YETKAZIB BERISH -->
+        <div class="section-card">
+          <h3>🚚 Yetkazib berish</h3>
+          <label class="radio-option">
+            <input type="radio" name="delivery" value="tashkent" checked onchange="updateDelivery(this)">
+            <span>Toshkent ichida — <b>15,000 so'm</b></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="delivery" value="region" onchange="updateDelivery(this)">
+            <span>Viloyatlar — <b>25,000 so'm</b></span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="delivery" value="pickup" onchange="updateDelivery(this)">
+            <span>O'zi olib ketish — <b>Bepul</b></span>
+          </label>
+        </div>
+
+        <!-- MANZIL -->
+        <div class="section-card" id="address-block">
+          <h3>🏠 Manzil</h3>
+          <input type="text" id="address-input" placeholder="Ko'cha, uy raqami..." />
+        </div>
+
+        <!-- TELEFON -->
+        <div class="section-card">
+          <h3>📞 Telefon</h3>
+          <input type="tel" id="phone-input" placeholder="+998 90 000 00 00" />
+        </div>
+
+        <!-- JAMI -->
+        <div class="total-card">
+          <div class="total-row">
+            <span>Mahsulotlar:</span>
+            <span id="items-sum">0 so'm</span>
+          </div>
+          <div class="total-row">
+            <span>Yetkazib berish:</span>
+            <span id="delivery-sum">15,000 so'm</span>
+          </div>
+          <div class="total-row total-final">
+            <span>Jami:</span>
+            <span id="total-price">0 so'm</span>
+          </div>
+        </div>
+
+        <button class="order-btn" onclick="submitOrder()">✅ Buyurtma berish</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
